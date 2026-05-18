@@ -1,0 +1,13 @@
+OWASP ZAP SECURITY REPORT
+
+Target: Banking Web Application
+
+Findings:
+1. SQL Injection Risk - HIGH
+2. Missing Security Headers - MEDIUM
+3. Weak Session Cookies - LOW
+
+Total Vulnerabilities Found: 3
+
+Recommendation:
+Fix input validation and enable HTTPS security headers.

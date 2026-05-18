@@ -1,0 +1,38 @@
+name: Banking Validation Pipeline
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  validation:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout Code
+      uses: actions/checkout@v4
+
+    - name: Setup Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.11'
+
+    - name: Install Dependencies
+      run: pip install pytest
+
+    - name: Run Tests
+      run: pytest > validation-report.txt
+
+    - name: Generate Evidence Log
+      run: |
+        echo "Validation Completed Successfully" > evidence-log.txt
+        date >> evidence-log.txt
+
+    - name: Upload Artifacts
+      uses: actions/upload-artifact@v4
+      with:
+        name: validation-evidence
+        path: |
+          validation-report.txt
+          evidence-log.txt
